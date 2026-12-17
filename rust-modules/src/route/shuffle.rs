@@ -62,3 +62,33 @@ fn draw(sid: ServerId, series_rk: &str) -> Option<Shuffle> {
     let first = queue.items.iter().find_map(super::plan::up_next_of)?;
     Some(Shuffle { sid, first, order })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn drawn() -> Shuffle {
+        Shuffle { sid: ServerId::UNSET, first: super::super::UpNext::default(), order: Arc::from(vec!["1".to_owned()]) }
+    }
+
+    #[test]
+    fn a_landing_answers_its_own_ticket_once() {
+        let _g = nj_base::testlock::serial();
+        let t = issue();
+        assert!(take(t).is_none(), "nothing while the draw is out");
+        land(t, Some(drawn()));
+        assert!(matches!(take(t), Some(Some(s)) if s.order.len() == 1));
+        assert!(take(t).is_none(), "a landing is taken once");
+    }
+
+    #[test]
+    fn a_later_press_supersedes_an_earlier_draw() {
+        let _g = nj_base::testlock::serial();
+        let first = issue();
+        let second = issue();
+        land(first, Some(drawn()));
+        assert!(take(first).is_none() && take(second).is_none(), "the superseded draw never lands");
+        land(second, None);
+        assert!(matches!(take(second), Some(None)), "a failed draw still answers its ticket");
+    }
+}

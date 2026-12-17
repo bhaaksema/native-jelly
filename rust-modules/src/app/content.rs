@@ -2123,3 +2123,28 @@ mod repair_replay_tests {
         assert_eq!(live, vec![PlayerReq::RepairSandbox, PlayerReq::Exit]);
     }
 }
+
+#[cfg(test)]
+mod shuffle_tests {
+    use super::*;
+
+    fn drawn() -> crate::route::shuffle::Shuffle {
+        crate::route::shuffle::Shuffle {
+            sid: crate::catalog::ServerId::UNSET,
+            first: Default::default(),
+            order: std::sync::Arc::from(vec!["1".to_owned()]),
+        }
+    }
+
+    #[test]
+    fn starting_or_opening_anything_else_drops_a_shuffle_still_drawing() {
+        let play = ContentReq::Play {
+            play: crate::screens::registry::PlayIntent::Shuffle(drawn()),
+            resume_ns: 0,
+            tracks: None,
+        };
+        assert!(supersedes_pending_shuffle(&play));
+        assert!(!supersedes_pending_shuffle(&ContentReq::PreviewStop), "an idle trailer preview is not the viewer's choice");
+        assert!(!supersedes_pending_shuffle(&ContentReq::ItemMenu));
+    }
+}
