@@ -286,6 +286,27 @@ pub fn img_decode_region(
 #[cfg(test)]
 mod preview_region_tests {
     use super::*;
+
+    /// Issue #81: a baseline JPEG with one scan per component, subsampled 4:2:0, decoded green
+    /// (zune-jpeg 0.5.15, etemesi254/zune-image#419). The fixture is four flat 32x32 quadrants.
+    #[test]
+    fn multi_scan_baseline_jpeg_keeps_its_colours() {
+        let jpeg = include_bytes!("../testdata/multiscan_420.jpg");
+        let (w, h, px) = img_decode_owned(jpeg).unwrap();
+        assert_eq!((w, h), (64, 64));
+        for (x, y, want) in [
+            (16, 16, [200u8, 40, 40]),
+            (48, 16, [40, 40, 200]),
+            (16, 48, [40, 160, 40]),
+            (48, 48, [180, 180, 180]),
+        ] {
+            let got = &px[(y * 64 + x) * 4..][..3];
+            assert!(
+                got.iter().zip(want).all(|(g, w)| g.abs_diff(w) <= 4),
+                "pixel ({x},{y}) is {got:?}, want {want:?}"
+            );
+        }
+    }
     #[test]
     fn trickplay_decode_crops_the_correct_pixels_and_rejects_bounds() {
         let rgba: Vec<u8> = (0..16).collect();
