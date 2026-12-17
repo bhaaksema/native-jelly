@@ -178,8 +178,12 @@ pub(crate) fn draw_subtitle_message(text: &str, hud_up: bool) {
     let cx = SCR_W * 0.5;
     // sit near the bottom normally; lift above the scrubber/tabs while the HUD is up; the viewer's
     // Position pick lifts it further still, same direction, on top of that
-    let baseline = (if hud_up { SUB_CEIL_Y } else { SUB_BASE_Y })
-        - subtitle_position_lift(crate::route::subtitle_position());
+    let position = crate::route::subtitle_position();
+    let baseline = if hud_up {
+        SUB_CEIL_Y - crate::player::text_style::position_lift_over_hud(position)
+    } else {
+        SUB_BASE_Y - subtitle_position_lift(position)
+    };
     let block_top = baseline - n * lh;
     let ink = subtitle_ink(); // white unless the viewer picked a dimmer tone (track menu)
     let outline = theme::scrim_black(0.85);

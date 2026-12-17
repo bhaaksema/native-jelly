@@ -1826,6 +1826,7 @@ pub(crate) fn subtitle_size_label(size: SubtitleSize) -> &'static str {
 pub(crate) fn subtitle_position_label(position: SubtitlePosition) -> &'static str {
     use nj_platform::i18n::msg;
     match position {
+        SubtitlePosition::Lowest => msg::settings_playback_subtitle_position_lowest(),
         SubtitlePosition::Low => msg::settings_playback_subtitle_position_low(),
         SubtitlePosition::Middle => msg::settings_playback_subtitle_position_middle(),
         SubtitlePosition::High => msg::settings_playback_subtitle_position_high(),

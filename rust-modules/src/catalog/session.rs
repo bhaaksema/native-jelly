@@ -1324,6 +1324,9 @@ impl SubtitleSize {
 /// (`docs/ass-subtitles.md`).
 #[derive(Serialize, Deserialize, Default, Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum SubtitlePosition {
+    /// Below `Low`, for the black bar under a widescreen film (issue #85).
+    #[serde(rename = "lowest")]
+    Lowest,
     #[default]
     #[serde(rename = "low")]
     Low,
@@ -1335,7 +1338,8 @@ pub(crate) enum SubtitlePosition {
 
 impl SubtitlePosition {
     /// Every rung, lowest first — the order the picker lists them in.
-    pub(crate) const LADDER: [SubtitlePosition; 3] = [
+    pub(crate) const LADDER: [SubtitlePosition; 4] = [
+        SubtitlePosition::Lowest,
         SubtitlePosition::Low,
         SubtitlePosition::Middle,
         SubtitlePosition::High,
@@ -1348,7 +1352,7 @@ impl SubtitlePosition {
     }
 
     pub(crate) fn index(self) -> u8 {
-        Self::LADDER.iter().position(|&p| p == self).unwrap_or(0) as u8
+        Self::LADDER.iter().position(|&p| p == self).unwrap_or(1) as u8
     }
 }
 

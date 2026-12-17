@@ -674,7 +674,7 @@
   },
   "widgets.tracks.style_position": {
     "value": "Position",
-    "description": "Style page of the player's subtitle menu. Row label and page title for where the caption sits on screen; its value reads out the chosen height (Low, Middle, High)."
+    "description": "Style page of the player's subtitle menu. Row label and page title for where the caption sits on screen; its value reads out the chosen height (Lowest, Low, Middle, High)."
   },
   "widgets.tracks.style_image_note": {
     "value": "Image subtitles keep their own size and position.",

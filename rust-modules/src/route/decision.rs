@@ -5743,7 +5743,7 @@ pub(crate) fn select_subtitle_size(size: SubtitleSize, reply: Option<std::sync::
 /// The client-rendered subtitle caption's vertical placement — install-wide, like
 /// [`DIRECT_PLAY_MODE`]. Only the plain-text caption draw moves with this; image (PGS/VobSub)
 /// captions and native ASS/SSA keep their own placement.
-static SUBTITLE_POSITION: AtomicU8 = AtomicU8::new(0); // SubtitlePosition::Low's index
+static SUBTITLE_POSITION: AtomicU8 = AtomicU8::new(1); // SubtitlePosition::Low's index
 
 pub(crate) fn subtitle_position() -> SubtitlePosition {
     SubtitlePosition::from_index(SUBTITLE_POSITION.load(Ordering::Relaxed))

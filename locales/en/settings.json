@@ -688,6 +688,10 @@
     "value": "Subtitle position",
     "description": "Settings, consent or sign-in UI: how high above the bottom edge the client-rendered subtitle caption sits."
   },
+  "settings.playback.subtitle_position.lowest": {
+    "value": "Lowest",
+    "description": "Subtitle position picker option: the caption sits at the very bottom, in the black bar under a widescreen film."
+  },
   "settings.playback.subtitle_position.low": {
     "value": "Low",
     "description": "Subtitle position picker option: the caption sits near the bottom edge (the default)."

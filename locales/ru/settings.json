@@ -171,6 +171,7 @@
   "settings.playback.subtitle_size.large": "Большой",
   "settings.playback.subtitle_size.extra_large": "Очень большой",
   "settings.playback.subtitle_position": "Положение субтитров",
+  "settings.playback.subtitle_position.lowest": "Самое низкое",
   "settings.playback.subtitle_position.low": "Низко",
   "settings.playback.subtitle_position.middle": "Посередине",
   "settings.playback.subtitle_position.high": "Высоко",
